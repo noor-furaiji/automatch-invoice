@@ -1078,11 +1078,11 @@ function render(){
     irows += intRow(isAR ? 'سعر المركبة'      : 'Vehicle price', c.offerPrice, conv(c.offerPrice), currency);
     if(c.fee !== null) irows += intRow(isAR ? 'رسوم الوكيل' : 'Dealer Fee', c.fee, conv(c.fee), currency);
     if(c.carrier !== null) irows += intRow(isAR ? 'رسوم نقل السيارة' : 'Car carrier', c.carrier, conv(c.carrier), currency);
-    if(c.isCIF) irows += intRow((isAR ? 'رسوم الشحن' : 'Shipping cost')+' ('+shipLabelText(c.shipMethod, c.containerSize, isAR)+')', c.shipping, conv(c.shipping), currency);
-    if(c.shoring !== null) irows += intRow(isAR ? 'رسوم التثبيت' : 'Shoring', c.shoring, conv(c.shoring), currency);
     if(c.handling !== null) irows += intRow(c.handlingLabel, c.handling, conv(c.handling), currency);
     if(c.parts !== null) irows += intRow(isAR ? 'قطع الغيار' : 'Parts', c.parts, conv(c.parts), currency);
     if(c.customFee !== null) irows += intRow(c.customFeeLabel, c.customFee, conv(c.customFee), currency);
+    if(c.isCIF) irows += intRow((isAR ? 'رسوم الشحن' : 'Shipping cost')+' ('+shipLabelText(c.shipMethod, c.containerSize, isAR)+')', c.shipping, conv(c.shipping), currency);
+    if(c.shoring !== null) irows += intRow(isAR ? 'رسوم التثبيت' : 'Shoring', c.shoring, conv(c.shoring), currency);
     irows += intTotal(isAR ? 'الإجمالي' : 'TOTAL / ' + (c.isCIF ? 'CFR' : 'FOB'), c.totalKRW, c.fob, currency);
   }
 
@@ -1220,11 +1220,11 @@ function shareWhatsApp(){
   lines.push(`${waAR?'سعر المركبة':'Vehicle price'}: ${fmtKRW(c.offerPrice)}  (${fmtFX(conv(c.offerPrice), currency)})`);
   if(c.fee !== null) lines.push(`${waAR?'رسوم الوكيل':'Dealer Fee'}: ${fmtKRW(c.fee)}  (${fmtFX(conv(c.fee), currency)})`);
   if(c.carrier !== null) lines.push(`${waAR?'رسوم نقل السيارة':'Car carrier'}: ${fmtKRW(c.carrier)}  (${fmtFX(conv(c.carrier), currency)})`);
-  if(c.isCIF) lines.push(`${waAR?'رسوم الشحن':'Shipping cost'} (${shipLabelText(c.shipMethod, c.containerSize, waAR)}): ${fmtKRW(c.shipping)}  (${fmtFX(conv(c.shipping), currency)})`);
-  if(c.shoring !== null) lines.push(`${waAR?'رسوم التثبيت':'Shoring'}: ${fmtKRW(c.shoring)}  (${fmtFX(conv(c.shoring), currency)})`);
   if(c.handling !== null) lines.push(`${c.handlingLabel}: ${fmtKRW(c.handling)}  (${fmtFX(conv(c.handling), currency)})`);
   if(c.parts !== null) lines.push(`${waAR?'قطع الغيار':'Parts'}: ${fmtKRW(c.parts)}  (${fmtFX(conv(c.parts), currency)})`);
   if(c.customFee !== null) lines.push(`${c.customFeeLabel}: ${fmtKRW(c.customFee)}  (${fmtFX(conv(c.customFee), currency)})`);
+  if(c.isCIF) lines.push(`${waAR?'رسوم الشحن':'Shipping cost'} (${shipLabelText(c.shipMethod, c.containerSize, waAR)}): ${fmtKRW(c.shipping)}  (${fmtFX(conv(c.shipping), currency)})`);
+  if(c.shoring !== null) lines.push(`${waAR?'رسوم التثبيت':'Shoring'}: ${fmtKRW(c.shoring)}  (${fmtFX(conv(c.shoring), currency)})`);
   lines.push('');
   lines.push(`*${waAR ? 'الإجمالي' : 'TOTAL / ' + (c.isCIF ? 'CFR' : 'FOB')}: ${fmtKRW(c.totalKRW)}  (${fmtFX(c.fob, currency)})*`);
   if(c.rate > 0) lines.push('');
