@@ -747,6 +747,7 @@
           Shoring <span style="font-size:10px;color:var(--muted);margin-left:2px;">(optional)</span>
         </button>
         <div id="shoringSection" style="display:none;margin-top:8px;">
+          <label style="margin-top:0;">Shoring amount (in your quote currency, like shipping)</label>
           <input id="shoring" class="num-input" type="number" placeholder="leave empty to hide" oninput="render()">
         </div>
       </div>
@@ -956,7 +957,8 @@ function compute(){
   const containerSize = (document.querySelector('input[name="containerSize"]:checked') || {}).value || '20';
   const shippingLabel = shipMethod === 'container' ? (containerSize + 'ft Container') : 'RoRo';
   const shoringEl = document.getElementById('shoring');
-  const shoring = shoringEl && shoringEl.value.trim() !== '' ? (Number(shoringEl.value) || 0) : null;
+  // Shoring is entered in the quote currency (like shipping) and converted to KRW with the same rate
+  const shoring = shoringEl && shoringEl.value.trim() !== '' ? (Number(shoringEl.value) || 0) * rate : null;
   const handlingRaw = document.getElementById('handling').value;
   const handling = handlingRaw === '' ? null : (Number(handlingRaw) || 0);
   const handlingLabelEl = document.getElementById('handlingLabel');
@@ -1219,6 +1221,7 @@ function shareWhatsApp(){
   if(c.fee !== null) lines.push(`${waAR?'رسوم الوكيل':'Dealer Fee'}: ${fmtKRW(c.fee)}  (${fmtFX(conv(c.fee), currency)})`);
   if(c.carrier !== null) lines.push(`${waAR?'رسوم نقل السيارة':'Car carrier'}: ${fmtKRW(c.carrier)}  (${fmtFX(conv(c.carrier), currency)})`);
   if(c.isCIF) lines.push(`${waAR?'رسوم الشحن':'Shipping cost'} (${shipLabelText(c.shipMethod, c.containerSize, waAR)}): ${fmtKRW(c.shipping)}  (${fmtFX(conv(c.shipping), currency)})`);
+  if(c.shoring !== null) lines.push(`${waAR?'رسوم التثبيت':'Shoring'}: ${fmtKRW(c.shoring)}  (${fmtFX(conv(c.shoring), currency)})`);
   if(c.handling !== null) lines.push(`${c.handlingLabel}: ${fmtKRW(c.handling)}  (${fmtFX(conv(c.handling), currency)})`);
   if(c.parts !== null) lines.push(`${waAR?'قطع الغيار':'Parts'}: ${fmtKRW(c.parts)}  (${fmtFX(conv(c.parts), currency)})`);
   if(c.customFee !== null) lines.push(`${c.customFeeLabel}: ${fmtKRW(c.customFee)}  (${fmtFX(conv(c.customFee), currency)})`);
