@@ -1043,18 +1043,21 @@ function render(){
     if(c.auctionFees !== null && c.auctionFees > 0) irows += intRow('Auction fees', c.auctionFees, conv(c.auctionFees), currency);
     irows += intSub('Total car price', c.vatBase, conv(c.vatBase), currency);
 
-    if(c.sharePct > 0){
+    const hasDC = c.sharePct > 0;
+    const hasIncentives = c.incentivesPct !== null;
+    if(hasDC || hasIncentives){
       const vatSecLabel = c.vatType === 'invoice' ? 'VAT (Tax invoice ÷11)'
         : c.vatType === 'individual' ? 'VAT (Individual ×0.07)'
         : 'VAT (No tax)';
       irows += intSec(vatSecLabel);
       irows += intMuted('VAT Amount', c.vatAmount, conv(c.vatAmount), currency);
-      irows += intRow('Automatch DC, '+c.sharePct+'%', c.half, conv(c.half), currency);
-      if(c.incentivesPct !== null){
-        irows += intMuted('Total VAT', c.vatAfterAutomatchDC, conv(c.vatAfterAutomatchDC), currency);
+      if(hasDC) irows += intRow('Automatch DC, '+c.sharePct+'%', c.half, conv(c.half), currency);
+      if(hasIncentives){
+        // "Total VAT" only adds information when a DC has been taken off the VAT amount
+        if(hasDC) irows += intMuted('Total VAT', c.vatAfterAutomatchDC, conv(c.vatAfterAutomatchDC), currency);
         irows += intRow('Incentives '+c.incentivesPct+'%', c.incentivesAmount, conv(c.incentivesAmount), currency);
       }
-      irows += intSub('Car DC price', c.offerPrice, conv(c.offerPrice), currency);
+      if(hasDC) irows += intSub('Car DC price', c.offerPrice, conv(c.offerPrice), currency);
     }
 
     irows += intSec('Fees');
