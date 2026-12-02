@@ -1095,7 +1095,6 @@ function render(){
   if(plate) chips += '<span class="am-chip"><b>'+lbl.plate+'</b>'+escapeHtml(plate)+'</span>';
   if(showVin) chips += '<span class="am-chip"><b>'+lbl.vin+'</b>'+escapeHtml(c.vin)+'</span>';
   if(showRate) chips += '<span class="am-chip"><b>'+lbl.rate+'</b><span dir="ltr">1 '+escapeHtml(currency)+' = '+fmtKRW(c.rate)+'</span></span>';
-  const footTag = isAR ? 'نوصل السيارات الكورية المستعملة إلى العالم' : 'Driving Korean used cars to the world';
   quoteEl.innerHTML =
     '<div class="am-band">'
     + '<img class="am-band-logo" src="'+LOGO_WHITE_URI+'" alt="Automatch">'
@@ -1114,7 +1113,7 @@ function render(){
     + '</tr></thead>'
     + '<tbody>'+irows+'</tbody>'
     + '</table>'
-    + '<div class="am-foot"><span><b>Automatch Korea</b> &middot; '+footTag+'</span><span dir="ltr">automatchkorea.com</span></div>';
+    + '<div class="am-foot"><span dir="ltr" style="margin-inline-start:auto">automatchkorea.com</span></div>';
 }
 
 // ── Internal redesign helpers ──
