@@ -1047,7 +1047,8 @@ function render(){
 
     const hasDC = c.sharePct > 0;
     const hasIncentives = c.incentivesPct !== null;
-    if(hasDC || hasIncentives){
+    // VAT is always shown on the internal sheet (it's the profit), unless there's no VAT at all
+    if(hasDC || hasIncentives || c.vatAmount > 0){
       const vatSecLabel = c.vatType === 'invoice' ? 'VAT (Tax invoice ÷11)'
         : c.vatType === 'individual' ? 'VAT (Individual ×0.07)'
         : 'VAT (No tax)';
